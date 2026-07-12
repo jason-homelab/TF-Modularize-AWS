@@ -1,0 +1,9 @@
+# 本层特有变量。region/project/environment/tags 见 ../../common.tfvars
+
+engine_version = "16.4"
+database_name  = "appdb"
+instance_count = 2
+instance_class = "db.r6g.large"
+
+deletion_protection = true
+skip_final_snapshot = false

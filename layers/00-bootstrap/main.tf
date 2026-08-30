@@ -16,6 +16,7 @@ terraform {
     }
   }
 
+<<<<<<< HEAD
   # Step 2 (after first apply): uncomment and run `terraform init -migrate-state`
   # backend "s3" {
   #   bucket         = "CHANGE_ME-tfstate"
@@ -24,6 +25,16 @@ terraform {
   #   dynamodb_table = "CHANGE_ME-tflock"
   #   encrypt        = true
   # }
+=======
+#  Step 2 (after first apply): uncomment and run `terraform init -migrate-state`
+  backend "s3" {
+    bucket       = "acme-devops-ops-prod-tfstate"
+    key          = "layers/00-bootstrap/terraform.tfstate"
+    region       = "ap-east-1"
+    encrypt      = true
+    use_lockfile = true
+  }
+>>>>>>> 29e6ae8 (Clean Terraform artifacts and reset history)
 }
 
 provider "aws" {

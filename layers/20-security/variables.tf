@@ -1,7 +1,11 @@
 variable "region" {
   description = "AWS region."
   type        = string
+<<<<<<< HEAD
   default     = "us-east-1"
+=======
+  default     = "ap-east-1"
+>>>>>>> 29e6ae8 (Clean Terraform artifacts and reset history)
 }
 
 variable "project" {

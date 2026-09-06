@@ -1,7 +1,7 @@
 variable "region" {
   description = "AWS region."
   type        = string
-  default     = "us-east-1"
+  default     = "ap-east-1"
 }
 
 variable "project" {
@@ -49,37 +49,37 @@ variable "db_port" {
 variable "instance_count" {
   description = "Number of cluster instances."
   type        = number
-  default     = 2
+  default     = 1
 }
 
 variable "instance_class" {
   description = "Instance class."
   type        = string
-  default     = "db.r6g.large"
+  default     = "db.t4g.medium"
 }
 
 variable "deletion_protection" {
   description = "Enable deletion protection."
   type        = bool
-  default     = true
+  default     = false
 }
 
 variable "skip_final_snapshot" {
   description = "Skip final snapshot on destroy (non-prod only)."
   type        = bool
-  default     = false
+  default     = true
 }
 
 variable "backup_retention_period" {
   description = "Backup retention in days."
   type        = number
-  default     = 7
+  default     = 1
 }
 
 variable "monitoring_interval" {
   description = "Enhanced monitoring interval in seconds (0 disables)."
   type        = number
-  default     = 60
+  default     = 0
 }
 
 variable "tags" {

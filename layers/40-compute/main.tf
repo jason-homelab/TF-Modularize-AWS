@@ -15,9 +15,12 @@ module "eks" {
   cluster_role_arn   = local.sec.eks_cluster_role_arn
   node_role_arn      = local.sec.eks_node_role_arn
 
-  private_subnet_ids         = local.net.private_subnet_ids
-  public_subnet_ids          = local.net.public_subnet_ids
-  cluster_security_group_ids = [local.sec.eks_nodes_sg_id]
+  private_subnet_ids = local.net.private_subnet_ids
+  public_subnet_ids  = local.net.public_subnet_ids
+
+  # Keep the EKS control plane and worker node security groups separate.
+  # Reusing the worker SG here often causes VPC/SG mismatches during create.
+  cluster_security_group_ids = []
 
   endpoint_public_access = var.eks_endpoint_public_access
   public_access_cidrs    = var.eks_public_access_cidrs

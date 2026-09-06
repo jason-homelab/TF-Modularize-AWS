@@ -38,32 +38,32 @@ variable "eks_public_access_cidrs" {
 variable "eks_node_instance_types" {
   description = "EKS node group instance types."
   type        = list(string)
-  default     = ["t3.large"]
+  default     = ["t3.small"]
 }
 
 variable "eks_node_desired_size" {
   description = "EKS desired node count."
   type        = number
-  default     = 2
+  default     = 1
 }
 
 variable "eks_node_min_size" {
   description = "EKS minimum node count."
   type        = number
-  default     = 2
+  default     = 1
 }
 
 variable "eks_node_max_size" {
   description = "EKS maximum node count."
   type        = number
-  default     = 6
+  default     = 1
 }
 
 # --- ASG ---
 variable "asg_instance_type" {
   description = "ASG instance type."
   type        = string
-  default     = "t3.medium"
+  default     = "t3.small"
 }
 
 variable "asg_app_port" {
@@ -75,19 +75,19 @@ variable "asg_app_port" {
 variable "asg_desired_capacity" {
   description = "ASG desired capacity."
   type        = number
-  default     = 2
+  default     = 1
 }
 
 variable "asg_min_size" {
   description = "ASG minimum size."
   type        = number
-  default     = 2
+  default     = 1
 }
 
 variable "asg_max_size" {
   description = "ASG maximum size."
   type        = number
-  default     = 6
+  default     = 1
 }
 
 # --- CloudWatch ---

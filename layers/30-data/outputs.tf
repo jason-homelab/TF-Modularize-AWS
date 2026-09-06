@@ -11,7 +11,7 @@ output "database_name" {
 }
 
 output "port" {
-  value = module.rds.port
+  value = module.rds.cluster_port
 }
 
 output "master_user_secret_arn" {

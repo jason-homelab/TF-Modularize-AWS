@@ -5,7 +5,7 @@
 module "rds" {
   source = "../../modules/rds"
 
-  name_prefix        = local.name_prefix
+  name               = local.name_prefix
   subnet_ids         = data.terraform_remote_state.network.outputs.private_subnet_ids
   security_group_ids = [data.terraform_remote_state.security.outputs.rds_sg_id]
 

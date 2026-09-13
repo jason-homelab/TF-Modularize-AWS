@@ -16,7 +16,7 @@ terraform {
     }
   }
 
-#  Step 2 (after first apply): uncomment and run `terraform init -migrate-state`
+  #  Step 2 (after first apply): uncomment and run `terraform init -migrate-state`
   backend "s3" {
     bucket       = "acme-devops-ops-prod-tfstate"
     key          = "layers/00-bootstrap/terraform.tfstate"

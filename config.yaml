@@ -1,0 +1,8 @@
+regions:
+  - "us-east-1"
+
+accounts:
+  "004730169997":
+    filters:
+      IAMRole:
+        - ".*"

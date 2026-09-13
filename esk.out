@@ -1,0 +1,82 @@
+{
+    "cluster": {
+        "name": "confused-metal-seal",
+        "arn": "arn:aws:eks:us-east-1:004730169997:cluster/confused-metal-seal",
+        "createdAt": "2026-09-06T15:08:33.983000+08:00",
+        "version": "1.36",
+        "endpoint": "https://00168641D2CFA36CF4AC590B28BFD0A6.gr7.us-east-1.eks.amazonaws.com",
+        "roleArn": "arn:aws:iam::004730169997:role/Infra-Devops-Role",
+        "resourcesVpcConfig": {
+            "subnetIds": [
+                "subnet-05033d8babf0de146",
+                "subnet-0173bd8c70793fdb9"
+            ],
+            "securityGroupIds": [],
+            "clusterSecurityGroupId": "sg-02ef15bf0e80f52ec",
+            "vpcId": "vpc-0d5bdc6df54be4cbc",
+            "endpointPublicAccess": true,
+            "endpointPrivateAccess": true,
+            "publicAccessCidrs": [
+                "0.0.0.0/0"
+            ]
+        },
+        "kubernetesNetworkConfig": {
+            "serviceIpv4Cidr": "172.20.0.0/16",
+            "ipFamily": "ipv4",
+            "elasticLoadBalancing": {
+                "enabled": true
+            }
+        },
+        "logging": {
+            "clusterLogging": [
+                {
+                    "types": [
+                        "api",
+                        "audit",
+                        "authenticator",
+                        "controllerManager",
+                        "scheduler"
+                    ],
+                    "enabled": true
+                }
+            ]
+        },
+        "identity": {
+            "oidc": {
+                "issuer": "https://oidc.eks.us-east-1.amazonaws.com/id/00168641D2CFA36CF4AC590B28BFD0A6"
+            }
+        },
+        "status": "ACTIVE",
+        "certificateAuthority": {
+            "data": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUREVENDQWZXZ0F3SUJBZ0lRVGhpQ29TMTdwUkpwSDl0RHBwdDdWVEFOQmdrcWhraUc5dzBCQVFzRkFEQVYKTVJNd0VRWURWUVFERXdwcmRXSmxjbTVsZEdWek1CNFhEVEkyTURrd05qQTNNRGcwTjFvWERUTXhNRGt3TlRBMwpNRGcwTjFvd0ZURVRNQkVHQTFVRUF4TUthM1ZpWlhKdVpYUmxjekNDQVNJd0RRWUpLb1pJaHZjTkFRRUJCUUFECmdnRVBBRENDQVFvQ2dnRUJBTTlieHFSZ2RkOXFrRnNwVjZyTTgxVmtQSGVRRGZRYjk0V0FaZzhkcENlc2RRK3kKQStOL0RrTnpTV0pCaEVwekNGREJqbmh2M0F5WXZLV0pGUFZZRXVkUUFDMWMraUhCRU00cTJERkE4RnAxZW1QKwpYV0svTU43VGRJamlpRTNwTEE4SWxDVkdqSzZ6THFsUFptSVF6VnV2RzR1ZitzZUg4SkZ4Q2hMMy9tY1hKOVlGCnV6dHlYTllkd0Z4Z2lydFNpMzF1Z05oK2ttVUJJTXFEOHNJRE53RHZRRU5BckxPcVFvYzNobXpFTGVCVDZmM0YKSy9BUEx2TzIzSGFyYlVLbWJnN1JkZXRlMmJMS2RZc0wxWTAwYmMzaStHbDZFbFlkMVh0OFVpN0VmMjA2dWt6agpvTHZZd1o0QnJrVDBHb0hqd01QaFBTbTRSZEN6TkRVcmhRbWFWSDBDQXdFQUFhTlpNRmN3RGdZRFZSMFBBUUgvCkJBUURBZ0trTUE4R0ExVWRFd0VCL3dRRk1BTUJBZjh3SFFZRFZSME9CQllFRkYxYmVlM1BiRnVhTEFXclpGYXIKSWdOR2N0cWJNQlVHQTFVZEVRUU9NQXlDQ210MVltVnlibVYwWlhNd0RRWUpLb1pJaHZjTkFRRUxCUUFEZ2dFQgpBSXFHem0zR3JrSkUxcWlrQ0dDUGh0UjJqYVBhY01GYU5EQ29JQU5ucTFsbEpvWjFacjdsend0RmNXWCtFdGtuClpMK1NrYUo5MVJETHRqVCt5aTVjMDZ0UkZNL0J1bGNrN0FaOGh4K3hGRmVQeXM0R3NlQnpkZVRzYk5pejFlazUKcnZiMUpWL3hIbGhwdVR1VkFkbU9LV2dHUFAvT1RjNjd6TEExQ3lteU1ndDlpTzgzQ0wwUzdtUndBNHF1Vm9MSAphY2RoTE1tamZBNFFBVjZtK2NaTmhHYVVVNFJZajR4M0hNSGRKSDloTzRKcG1ON3o1UC9yNU5iTWlNaWVvUm9yClJlaUo4ZmlKZFJZRFRMVlBNRnRWVVdGWXI2UkdMb0hrMG1MTjU2aTBDS0pJMXh1NlhFeEZYUHlNTWo1dnAwQzcKemVVTjJtVDg2MEk4dG8vbVRCcUJ6c2M9Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K"
+        },
+        "platformVersion": "eks.10",
+        "tags": {},
+        "accessConfig": {
+            "authenticationMode": "API"
+        },
+        "upgradePolicy": {
+            "supportType": "STANDARD"
+        },
+        "zonalShiftConfig": {
+            "enabled": true
+        },
+        "computeConfig": {
+            "enabled": true,
+            "nodePools": [
+                "general-purpose",
+                "system"
+            ],
+            "nodeRoleArn": "arn:aws:iam::004730169997:role/EKS-Worker-Node-Role"
+        },
+        "storageConfig": {
+            "blockStorage": {
+                "enabled": true
+            }
+        },
+        "deletionProtection": false,
+        "controlPlaneScalingConfig": {
+            "tier": "standard"
+        }
+    }
+}

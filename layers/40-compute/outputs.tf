@@ -18,10 +18,10 @@ output "nlb_zone_id" {
   value = module.nlb.nlb_zone_id
 }
 
-output "asg_name" {
-  value = module.asg.asg_name
+output "nlb_arn" {
+  value = module.nlb.nlb_arn
 }
 
-output "alarm_topic_arn" {
-  value = module.cloudwatch.alarm_topic_arn
+output "asg_name" {
+  value = module.asg.asg_name
 }

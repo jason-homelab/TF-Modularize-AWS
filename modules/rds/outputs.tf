@@ -27,3 +27,8 @@ output "cluster_arn" {
   description = "Cluster ARN."
   value       = aws_rds_cluster.this.arn
 }
+
+output "cluster_identifier" {
+  description = "RDS cluster identifier for CloudWatch dimensions."
+  value       = aws_rds_cluster.this.cluster_identifier
+}

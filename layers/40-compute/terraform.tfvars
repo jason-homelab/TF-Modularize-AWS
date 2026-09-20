@@ -9,5 +9,3 @@ asg_instance_type    = "t3.medium"
 asg_app_port         = 8080
 asg_desired_capacity = 2
 asg_max_size         = 6
-
-alarm_email_endpoints = ["platform-alerts@acme.example"]

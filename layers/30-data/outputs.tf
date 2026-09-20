@@ -18,3 +18,8 @@ output "master_user_secret_arn" {
   description = "Secrets Manager ARN holding the DB master password."
   value       = module.rds.master_user_secret_arn
 }
+
+output "cluster_identifier" {
+  description = "RDS cluster identifier for monitoring."
+  value       = module.rds.cluster_identifier
+}

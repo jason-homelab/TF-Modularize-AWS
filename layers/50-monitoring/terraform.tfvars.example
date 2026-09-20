@@ -1,0 +1,5 @@
+# 本层特有变量。region/project/environment/tags 见 ../../common.tfvars
+
+alarm_email_endpoints = ["platform-alerts@acme.example"]
+log_retention_in_days = 30
+asg_cpu_threshold     = 80

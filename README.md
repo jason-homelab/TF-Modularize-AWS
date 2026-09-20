@@ -16,7 +16,8 @@ layers/
   10-network     VPC / 子网 / NAT / VPC Endpoint / Route53 Hosted Zone
   20-security    IAM baseline+角色 / Security Group / 自签名证书(导入 ACM)
   30-data        Aurora PostgreSQL 集群
-  40-compute     EKS / ASG / NLB / CloudWatch
+  40-compute     EKS / ASG / NLB
+  50-monitoring  CloudWatch logs / SNS / service alarms
 
 modules/
   s3-backend  iam  vpc  security  route53  self-signed-cert
@@ -33,7 +34,7 @@ modules/
 | IAM | `modules/iam`(密码策略、EKS/节点/RDS 监控/实例角色、instance profile) |
 | EKS | `modules/eks`(集群 + 托管节点组 + IRSA OIDC + add-ons) |
 | RDS (pgsql cluster) | `modules/rds`(Aurora PostgreSQL,写/读实例,Secrets Manager 托管口令) |
-| CloudWatch | `modules/cloudwatch`(Log Group、Metric Alarm、SNS 告警) |
+| CloudWatch | `modules/cloudwatch`(Log Group、Metric Alarm、SNS 告警)，由 `50-monitoring` 统一编排 |
 | ASG 自动伸缩 | `modules/asg`(Launch Template + ASG + CPU 目标追踪伸缩) |
 | NLB | `modules/nlb`(Network Load Balancer + Target Group + Listener) |
 | Route53 | `modules/route53`(Hosted Zone + 记录) |
@@ -68,7 +69,7 @@ terraform init -migrate-state
 
 ### 2. 配置各高层的 backend
 
-layers 10~40 的 `backend.tf` 里把 `CHANGE_ME-tfstate` / `CHANGE_ME-tflock`
+layers 10~50 的 `backend.tf` 里把 `CHANGE_ME-tfstate` / `CHANGE_ME-tflock`
 替换成第 1 步的真实值(region 也一并核对)。可用一条命令批量替换:
 
 ```bash
@@ -81,7 +82,7 @@ grep -rl CHANGE_ME layers | xargs sed -i '' \
 ### 3. 按顺序 apply 其余各层
 
 ```bash
-for layer in 10-network 20-security 30-data 40-compute; do
+for layer in 10-network 20-security 30-data 40-compute 50-monitoring; do
   cd layers/$layer
   cp terraform.tfvars.example terraform.tfvars   # 首次:填本层特有变量
   terraform init
@@ -94,9 +95,14 @@ done
 > `terraform.tfvars` 提供本层特有变量。跨目录的共享文件必须显式 `-var-file`,
 > 不会被 `*.auto.tfvars` 自动加载。
 
+> 已有环境注意:CloudWatch 资源原先属于 `40-compute` state,现在由
+> `50-monitoring` 接管。不要直接对已有环境执行上述循环;先备份两个 state,
+> 将原 `module.cloudwatch` 资源迁移到 `50-monitoring` state(或按资源导入),
+> 再 apply `50-monitoring`,避免重复创建或删除现有告警。
+
 ## 销毁
 
-逆序销毁:`40-compute → 30-data → 20-security → 10-network → 00-bootstrap`。
+逆序销毁:`50-monitoring → 40-compute → 30-data → 20-security → 10-network → 00-bootstrap`。
 注意 RDS 默认开启 `deletion_protection` 且保留最终快照;非生产可在 tfvars 中设
 `deletion_protection = false`、`skip_final_snapshot = true`。
 

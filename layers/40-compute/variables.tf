@@ -90,13 +90,6 @@ variable "asg_max_size" {
   default     = 1
 }
 
-# --- CloudWatch ---
-variable "alarm_email_endpoints" {
-  description = "Emails subscribed to the CloudWatch alarm SNS topic."
-  type        = list(string)
-  default     = []
-}
-
 variable "tags" {
   description = "Extra tags."
   type        = map(string)

@@ -1,5 +1,5 @@
 ###############################################################################
-# Layer 40 - Compute: EKS, generic ASG, public NLB, and CloudWatch alarms.
+# Layer 40 - Compute: EKS, generic ASG, and public NLB.
 ###############################################################################
 
 locals {
@@ -87,45 +87,6 @@ module "asg" {
 
   health_check_type = "ELB"
   target_group_arns = [module.nlb.target_group_arns["app"]]
-
-  tags = local.common_tags
-}
-
-# ---------------------------------------------------------------------------
-# CloudWatch: log groups + alarms wired to SNS
-# ---------------------------------------------------------------------------
-module "cloudwatch" {
-  source = "../../modules/cloudwatch"
-
-  name_prefix           = local.name_prefix
-  alarm_email_endpoints = var.alarm_email_endpoints
-
-  log_groups = [
-    { name = "/aws/eks/${local.name_prefix}-eks/application", retention_in_days = 30 },
-    { name = "/${local.name_prefix}/app", retention_in_days = 30 },
-  ]
-
-  metric_alarms = [
-    {
-      name                = "asg-high-cpu"
-      namespace           = "AWS/EC2"
-      metric_name         = "CPUUtilization"
-      threshold           = 80
-      comparison_operator = "GreaterThanThreshold"
-      dimensions          = { AutoScalingGroupName = module.asg.asg_name }
-      description         = "ASG average CPU above 80%"
-    },
-    {
-      name                = "nlb-unhealthy-hosts"
-      namespace           = "AWS/NetworkELB"
-      metric_name         = "UnHealthyHostCount"
-      threshold           = 0
-      comparison_operator = "GreaterThanThreshold"
-      statistic           = "Maximum"
-      dimensions          = { LoadBalancer = module.nlb.nlb_arn }
-      description         = "NLB has unhealthy targets"
-    },
-  ]
 
   tags = local.common_tags
 }
